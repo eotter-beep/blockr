@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Blockr Inspector</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <style>
+        :root {
+            --bg: #f7f7f9;
+            --panel: #ffffff;
+            --text: #1f2328;
+            --muted: #6b7280;
+            --border: #e5e7eb;
+            --shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+            --primary: #2563eb;
+            --danger: #dc2626;
+        }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            display: grid;
+            place-items: center;
+            font-family: system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "Apple Color Emoji",
+                "Segoe UI Emoji";
+            background: var(--bg);
+            color: var(--text);
+        }
+
+        .app {
+            width: min(640px, calc(100vw - 32px));
+            background: var(--panel);
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            box-shadow: var(--shadow);
+            padding: 20px;
+        }
+
+        h1 {
+            font-size: 20px;
+            margin: 0 0 14px 0;
+            letter-spacing: 0.2px;
+        }
+
+        .row {
+            display: flex;
+            gap: 10px;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .row > * {
+            flex: 1 1 auto;
+        }
+
+        input[type="text"] {
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 10px 12px;
+            font-size: 14px;
+            min-width: 220px;
+            box-sizing: border-box;
+            outline: none;
+        }
+
+        input[type="text"]:focus {
+            border-color: rgba(37, 99, 235, 0.35);
+            box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.18);
+        }
+
+        button {
+            border: 1px solid var(--border);
+            background: #fff;
+            border-radius: 10px;
+            padding: 10px 12px;
+            font-size: 14px;
+            cursor: pointer;
+            user-select: none;
+        }
+
+        button.primary {
+            background: var(--primary);
+            border-color: var(--primary);
+            color: #fff;
+        }
+
+        button:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+
+        .hint {
+            margin-top: 10px;
+            color: var(--muted);
+            font-size: 13px;
+        }
+
+        .list {
+            margin-top: 16px;
+            border-top: 1px solid var(--border);
+            padding-top: 14px;
+        }
+
+        .list h2 {
+            font-size: 14px;
+            margin: 0 0 10px 0;
+            color: var(--muted);
+            font-weight: 600;
+        }
+
+        ul {
+            list-style: none;
+            margin: 0;
+            padding: 0;
+            display: grid;
+            gap: 8px;
+        }
+
+        li {
+            display: flex;
+            gap: 10px;
+            align-items: center;
+            justify-content: space-between;
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 10px 12px;
+        }
+
+        .item {
+            display: flex;
+            flex-direction: column;
+            gap: 2px;
+            min-width: 0;
+        }
+
+        .item .value {
+            font-size: 14px;
+            word-break: break-word;
+        }
+
+        .item .meta {
+            font-size: 12px;
+            color: var(--muted);
+        }
+
+        .remove {
+            flex: 0 0 auto;
+            border-color: rgba(220, 38, 38, 0.25);
+            color: var(--danger);
+            background: rgba(220, 38, 38, 0.06);
+        }
+
+        .empty {
+            color: var(--muted);
+            font-size: 13px;
+            padding: 10px 0 2px;
+        }
+    </style>
+</head>
+<body>
+    <main class="app">
+        <h1>Blockr Inspector</h1>
+        <div class="row">
+            <input type="text" id="website" placeholder="example.com, api.example.com, https://example.com/path" autocomplete="off" />
+            <button id="block" class="primary" type="button">Block</button>
+            <button id="newtext" type="button">New Connection…</button>
+        </div>
+        <div class="hint" id="hint">Tip: press Enter to block. (Stored locally on this device.)</div>
+        <section class="list" aria-label="Blocked connections">
+            <h2>Blocked</h2>
+            <div class="empty" id="empty">No blocked connections yet.</div>
+            <ul id="blockedList"></ul>
+        </section>
+    </main>
+
+    <script src="inspector.js"></script>
+
+</body>
+</html>
